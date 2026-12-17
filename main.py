@@ -1,14 +1,15 @@
 """Two Hours Late, One Perfect Excuse — make.fun entry generator (stdlib only)."""
 import os
 
-ENTRY = "I'm so sorry — just woke up two hours late, brushing my teeth with one shoe on. Leaving in 3 minutes, coffee's on me."
+ENTRY = "Sorry!! Just woke up — two hours late, one shoe on, teeth half-brushed. Leaving in 3 minutes; coffee's on me, panic's free."
 
 
 def self_check(entry):
     """Assert the brief constraints for this entry."""
     assert 1 <= len(entry) <= 180
     assert 'two hours late' in entry
-    assert '\n' not in entry
+    assert entry.lower().startswith('sorry')
+    assert '\n' not in entry and entry.strip() == entry
     return True
 
 
